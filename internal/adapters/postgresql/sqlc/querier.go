@@ -9,6 +9,7 @@ import (
 )
 
 type Querier interface {
+	AddProduct(ctx context.Context, arg AddProductParams) (int64, error)
 	FindProductByID(ctx context.Context, id int64) (Product, error)
 	ListProducts(ctx context.Context) ([]Product, error)
 }

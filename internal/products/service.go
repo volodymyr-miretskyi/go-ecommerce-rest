@@ -1,19 +1,28 @@
 package products
 
-import "context"
+import (
+	"context"
+
+	repo "github.com/volodymyr-miretskyi/go-ecom/internal/adapters/postgresql/sqlc"
+)
 
 type Service interface {
-	ListProducts(ctx context.Context) ([]string, error)
+	ListProducts(ctx context.Context) ([]repo.Product, error)
+	AddProduct(ctx context.Context, args repo.AddProductParams) (int64, error)
 }
 
 type svc struct {
+	repo repo.Querier
 }
 
-func NewService() Service {
-	return &svc{}
+func NewService(repo repo.Querier) Service {
+	return &svc{repo: repo}
 }
 
-func (s *svc) ListProducts(ctx context.Context) ([]string, error) {
-	products := []string{"Hello", "World"}
-	return products, nil
+func (s *svc) ListProducts(ctx context.Context) ([]repo.Product, error) {
+	return s.repo.ListProducts(ctx)
+}
+
+func (s *svc) AddProduct(ctx context.Context, args repo.AddProductParams) (int64, error) {
+	return s.repo.AddProduct(ctx, args)
 }

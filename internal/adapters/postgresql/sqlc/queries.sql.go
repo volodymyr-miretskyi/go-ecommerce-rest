@@ -9,6 +9,28 @@ import (
 	"context"
 )
 
+const addProduct = `-- name: AddProduct :one
+INSERT INTO 
+    products (name, price_in_cents, quantity) 
+VALUES 
+    ($1, $2, $3)
+RETURNING 
+    id
+`
+
+type AddProductParams struct {
+	Name         string  `json:"name"`
+	PriceInCents float32 `json:"price_in_cents"`
+	Quantity     int32   `json:"quantity"`
+}
+
+func (q *Queries) AddProduct(ctx context.Context, arg AddProductParams) (int64, error) {
+	row := q.db.QueryRow(ctx, addProduct, arg.Name, arg.PriceInCents, arg.Quantity)
+	var id int64
+	err := row.Scan(&id)
+	return id, err
+}
+
 const findProductByID = `-- name: FindProductByID :one
 SELECT 
     id, name, price_in_cents, quantity, created_at
