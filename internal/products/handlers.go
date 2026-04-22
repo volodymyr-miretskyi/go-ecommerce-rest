@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/volodymyr-miretskyi/go-ecom/internal/products/json"
+	"github.com/volodymyr-miretskyi/go-ecom/internal/json"
 )
 
 type handler struct {
